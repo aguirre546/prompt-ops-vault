@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prompt Ops Vault</title>
+    <meta
+      name="description"
+      content="A local-first library of everyday AI prompts and SOP templates with one-click variable filling and copy."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#prompt-list">Skip to prompts</a>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">▣</span>
+        <div>
+          <p class="eyebrow">Local-first prompt library</p>
+          <h1>Prompt Ops Vault</h1>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <label class="search-wrap">
+          <span class="sr-only">Search prompts</span>
+          <input
+            id="search"
+            type="search"
+            placeholder="Search prompts, tags, or SOP language"
+            autocomplete="off"
+          />
+        </label>
+        <button type="button" class="ghost" id="theme-toggle" aria-pressed="false">
+          Dark mode
+        </button>
+        <button type="button" class="ghost" id="export-btn">Export JSON</button>
+        <label class="ghost file-btn">
+          Import JSON
+          <input id="import-input" type="file" accept="application/json,.json" hidden />
+        </label>
+        <button type="button" class="primary" id="add-btn">Add prompt</button>
+      </div>
+    </header>
+
+    <section class="filters" aria-label="Filters">
+      <div class="filter-row">
+        <span class="filter-label">Category</span>
+        <div id="category-filters" class="chip-row" role="list"></div>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">Tags</span>
+        <div id="tag-filters" class="chip-row" role="list"></div>
+      </div>
+      <p id="result-count" class="result-count" aria-live="polite"></p>
+    </section>
+
+    <main class="layout">
+      <section class="panel list-panel" aria-labelledby="list-heading">
+        <div class="panel-head">
+          <h2 id="list-heading">Library</h2>
+          <button type="button" class="text-btn" id="clear-filters">Clear filters</button>
+        </div>
+        <div id="prompt-list" class="prompt-list" tabindex="-1"></div>
+      </section>
+
+      <section class="panel detail-panel" aria-labelledby="detail-title">
+        <div id="empty-detail" class="empty-detail">
+          <p class="eyebrow">Select a prompt</p>
+          <h2>Fill the blanks, then copy</h2>
+          <p>
+            Choose a template from the library. Detected
+            <code>{{variables}}</code> become live fields, and the preview updates as you type.
+          </p>
+        </div>
+
+        <article id="detail" class="detail" hidden>
+          <div class="detail-head">
+            <div>
+              <p id="detail-category" class="eyebrow"></p>
+              <h2 id="detail-title"></h2>
+              <p id="detail-description" class="lede"></p>
+            </div>
+            <button type="button" class="ghost danger" id="delete-custom" hidden>
+              Delete custom
+            </button>
+          </div>
+
+          <div id="detail-tags" class="chip-row compact"></div>
+
+          <form id="variable-form" class="variable-form" autocomplete="off">
+            <div class="panel-head">
+              <h3>Variables</h3>
+              <button type="button" class="text-btn" id="reset-vars">Reset fields</button>
+            </div>
+            <div id="variable-fields" class="variable-fields"></div>
+            <p id="no-variables" class="muted" hidden>This prompt has no {{variables}}.</p>
+          </form>
+
+          <div class="preview-block">
+            <div class="panel-head">
+              <h3>Live preview</h3>
+              <span id="fill-status" class="status-pill"></span>
+            </div>
+            <pre id="preview" class="preview" tabindex="0"></pre>
+          </div>
+
+          <div class="copy-row">
+            <button type="button" class="primary copy-btn" id="copy-btn">Copy Ready Prompt</button>
+            <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <dialog id="add-dialog" class="dialog">
+      <form method="dialog" id="add-form" class="dialog-form">
+        <div class="panel-head">
+          <h2>Add a custom prompt</h2>
+          <button type="submit" class="text-btn" value="cancel">Close</button>
+        </div>
+        <p class="muted">Saved in this browser with localStorage. Use Export JSON to keep a backup.</p>
+        <label>
+          Title
+          <input name="title" required maxlength="120" />
+        </label>
+        <label>
+          Category
+          <input name="category" required maxlength="40" placeholder="Operations" />
+        </label>
+        <label>
+          Tags
+          <input name="tags" required placeholder="sop, email, weekly" />
+        </label>
+        <label>
+          Description
+          <input name="description" required maxlength="240" />
+        </label>
+        <label>
+          Prompt body
+          <textarea
+            name="body"
+            required
+            rows="10"
+            placeholder="Write the prompt and mark blanks as {{variable_name}}"
+          ></textarea>
+        </label>
+        <p id="add-error" class="error" hidden></p>
+        <div class="dialog-actions">
+          <button type="submit" class="ghost" value="cancel">Cancel</button>
+          <button type="submit" class="primary" value="save">Save prompt</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" hidden role="status"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

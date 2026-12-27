@@ -1,0 +1,15 @@
+{
+  "name": "prompt-ops-vault",
+  "version": "1.0.0",
+  "description": "Searchable daily AI prompt and SOP template library with one-click variable filling and copy.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
