@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prompt Ops Vault</title>
+    <meta
+      name="description"
+      content="Local-first searchable library of everyday AI prompts and SOP templates with one-click variable filling."
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#library">Skip to library</a>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">▣</span>
+          <div>
+            <p class="brand-kicker">Local-first prompt library</p>
+            <h1>Prompt Ops Vault</h1>
+          </div>
+        </div>
+        <label class="search-wrap">
+          <span class="sr-only">Search prompts</span>
+          <input
+            id="search"
+            type="search"
+            placeholder="Search titles, tags, SOP steps…"
+            autocomplete="off"
+          />
+        </label>
+        <div class="top-actions">
+          <button type="button" id="theme-toggle" class="btn ghost" aria-pressed="false">
+            Dark mode
+          </button>
+          <button type="button" id="import-btn" class="btn ghost">Import</button>
+          <button type="button" id="export-btn" class="btn ghost">Export</button>
+          <button type="button" id="add-btn" class="btn primary">Add prompt</button>
+          <input id="import-file" type="file" accept="application/json,.json" hidden />
+        </div>
+      </header>
+
+      <div class="workspace">
+        <aside class="filters" aria-label="Filters">
+          <section>
+            <h2>Categories</h2>
+            <div id="category-list" class="chip-stack"></div>
+          </section>
+          <section>
+            <h2>Tags</h2>
+            <div id="tag-list" class="chip-wrap"></div>
+          </section>
+          <p class="filter-hint">Select a category or one or more tags. Search matches every term.</p>
+        </aside>
+
+        <main id="library" class="library">
+          <div class="library-head">
+            <p id="result-count" class="result-count">Loading vault…</p>
+            <button type="button" id="clear-filters" class="btn text">Clear filters</button>
+          </div>
+          <div id="prompt-grid" class="prompt-grid"></div>
+          <p id="empty-state" class="empty-state" hidden>No prompts match those filters.</p>
+        </main>
+
+        <section id="detail" class="detail" aria-live="polite">
+          <div class="detail-empty">
+            <p class="detail-kicker">Ready prompt</p>
+            <h2>Select a template</h2>
+            <p>Choose a prompt to fill its <code>{{variables}}</code>, preview the result, and copy it in one click.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <dialog id="prompt-dialog" class="dialog">
+      <form id="prompt-form" method="dialog">
+        <header>
+          <h2>Add a custom prompt</h2>
+          <p>Saved in this browser. Export JSON if you want to commit it to the repo.</p>
+        </header>
+        <label>
+          Title
+          <input name="title" required maxlength="120" />
+        </label>
+        <label>
+          Category
+          <input name="category" required maxlength="40" list="category-options" />
+        </label>
+        <datalist id="category-options"></datalist>
+        <label>
+          Tags
+          <input name="tags" required placeholder="email, follow-up" />
+        </label>
+        <label>
+          Description
+          <input name="description" required maxlength="240" />
+        </label>
+        <label>
+          Body
+          <textarea name="body" required rows="10" placeholder="Write the prompt and use {{variable}} placeholders."></textarea>
+        </label>
+        <p id="form-error" class="form-error" hidden></p>
+        <footer>
+          <button type="button" class="btn ghost" id="cancel-dialog">Cancel</button>
+          <button type="submit" class="btn primary">Save prompt</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

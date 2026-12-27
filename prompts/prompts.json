@@ -1,0 +1,133 @@
+{
+  "name": "Prompt Ops Vault",
+  "version": 1,
+  "updated": "2026-12-27",
+  "prompts": [
+    {
+      "id": "recruiter-interview-follow-up",
+      "title": "Recruiter / interview follow-up email",
+      "category": "Career",
+      "tags": ["email", "interview", "recruiter", "follow-up"],
+      "audience": ["operations", "founders", "students"],
+      "description": "Draft a concise, specific thank-you after an interview that restates fit without sounding generic.",
+      "body": "You are an experienced career coach writing a follow-up email after a job interview.\n\nContext:\n- Candidate name: {{candidate_name}}\n- Role: {{role}}\n- Company: {{company}}\n- Interviewer / recruiter: {{interviewer_name}}\n- Interview date: {{interview_date}}\n- 2–3 topics discussed: {{topics_discussed}}\n- One concrete strength or example I want to reinforce: {{strength_to_reinforce}}\n- Preferred next step: {{next_step}}\n\nWrite a ready-to-send email that:\n1. Thanks {{interviewer_name}} by name and references the {{interview_date}} conversation.\n2. Restates interest in the {{role}} role at {{company}} in one sentence.\n3. Mentions one specific discussion point from {{topics_discussed}} and ties it to {{strength_to_reinforce}}.\n4. Offers to share anything still needed and names {{next_step}}.\n5. Stays under 160 words, warm, and free of clichés like \"I hope this email finds you well.\"\n\nReturn only the email with a subject line."
+    },
+    {
+      "id": "executive-status-standup",
+      "title": "Executive status update / daily standup",
+      "category": "Operations",
+      "tags": ["status", "standup", "executive", "reporting"],
+      "audience": ["operations", "founders"],
+      "description": "Turn raw notes into a crisp executive update: progress, risks, asks, and next 24 hours.",
+      "body": "You are a chief of staff preparing a status update for a busy executive audience.\n\nInputs:\n- Team / workstream: {{workstream}}\n- Reporting period: {{period}}\n- Audience: {{audience}}\n- What shipped or moved: {{progress}}\n- Blockers or risks: {{risks}}\n- Decisions or help needed: {{asks}}\n- Plan for the next period: {{next_plan}}\n- Metrics if available: {{metrics}}\n\nProduce:\n1. A 4-line Slack/standup version (Done / Doing / Blocked / Ask).\n2. An executive email version with a one-sentence headline, 3 bullets of progress, risks with owner and impact, explicit asks, and the next-period plan.\n3. Flag any item that is vague, missing an owner, or not measurable.\n\nUse plain language. Do not invent metrics that were not provided. If {{metrics}} is empty, say metrics were not supplied."
+    },
+    {
+      "id": "sql-query-debugger",
+      "title": "SQL query debugger & explainer",
+      "category": "Analytics",
+      "tags": ["sql", "debugging", "analytics", "data"],
+      "audience": ["operations", "students"],
+      "description": "Diagnose a failing or surprising SQL query, explain each clause, and propose a corrected version.",
+      "body": "You are a senior analytics engineer helping a business analyst debug SQL.\n\nDialect: {{sql_dialect}}\nTables / grain: {{schema_notes}}\nIntended result: {{intended_result}}\nObserved problem (error, wrong row counts, duplicates, nulls): {{observed_problem}}\n\nQuery:\n```sql\n{{sql_query}}\n```\n\nDo the following:\n1. Restate what the query is trying to do in business language.\n2. Walk through the query clause by clause (FROM/JOIN, WHERE, GROUP BY, HAVING, window functions, ORDER BY).\n3. Identify the most likely root cause of {{observed_problem}}. Separate syntax issues from logic issues.\n4. Provide a corrected query in {{sql_dialect}} with brief comments only where the fix is non-obvious.\n5. Suggest 2 validation checks (row counts, distinct keys, or sample rows) the analyst should run after the fix.\n6. Call out any assumption you had to make about {{schema_notes}}.\n\nDo not invent columns that were not described. If the schema is incomplete, list the missing facts first."
+    },
+    {
+      "id": "spreadsheet-formula-builder",
+      "title": "Excel / Google Sheets formula builder",
+      "category": "Analytics",
+      "tags": ["excel", "sheets", "formula", "spreadsheet"],
+      "audience": ["operations", "students", "founders"],
+      "description": "Translate a spreadsheet goal into a working formula, with a plain-English explanation and edge cases.",
+      "body": "You are a spreadsheet specialist helping someone build a reliable formula.\n\nTool: {{spreadsheet_tool}}\nSheet layout (columns, headers, sample rows): {{sheet_layout}}\nGoal: {{formula_goal}}\nConstraints (blank cells, text IDs, dates, case sensitivity): {{constraints}}\nPreferred output cell: {{output_cell}}\n\nReturn:\n1. The recommended formula for {{output_cell}}, using {{spreadsheet_tool}} syntax.\n2. A one-paragraph explanation of how it works.\n3. A filled example using the sample rows in {{sheet_layout}}.\n4. Edge cases: blanks, errors, duplicates, and mixed types. Show IFERROR or equivalent only if needed.\n5. An alternative formula if the first one is fragile, and when to use each.\n6. A short checklist to confirm the formula is correct on the live sheet.\n\nDo not use volatile functions unless the goal requires them. Prefer readable formulas over clever ones."
+    },
+    {
+      "id": "messy-data-cleaning-sop",
+      "title": "Messy data cleaning SOP",
+      "category": "Operations",
+      "tags": ["data-cleaning", "sop", "quality", "analytics"],
+      "audience": ["operations", "students"],
+      "description": "Produce a repeatable cleaning SOP for a messy dataset, including checks, owners, and a done definition.",
+      "body": "You are an operations analyst writing a data-cleaning SOP that another teammate can follow without tribal knowledge.\n\nDataset name: {{dataset_name}}\nSource system: {{source_system}}\nBusiness use: {{business_use}}\nKnown issues: {{known_issues}}\nKey fields: {{key_fields}}\nRefresh cadence: {{refresh_cadence}}\nTools available: {{tools}}\n\nWrite an SOP with:\n1. Purpose and scope.\n2. Inputs, owners, and {{refresh_cadence}}.\n3. Step-by-step cleaning procedure covering duplicates, missing values, type/format fixes, invalid categories, and outliers for {{key_fields}}.\n4. Decision rules for {{known_issues}} — what to fix, what to flag, what to drop.\n5. Quality checks and acceptance criteria before the data is used for {{business_use}}.\n6. Exception handling and escalation.\n7. A change log template.\n\nKeep steps numbered and tool-specific to {{tools}}. Do not invent source fields that were not listed."
+    },
+    {
+      "id": "sop-process-documentation",
+      "title": "SOP / process documentation writer",
+      "category": "Operations",
+      "tags": ["sop", "process", "lean", "six-sigma", "documentation"],
+      "audience": ["operations", "founders"],
+      "description": "Turn a rough process into a Lean Six Sigma-friendly SOP with SIPOC, steps, controls, and metrics.",
+      "body": "You are a Lean Six Sigma Green Belt documenting a process so a new hire can run it.\n\nProcess name: {{process_name}}\nTrigger: {{trigger}}\nCustomer of the process: {{process_customer}}\nCurrent steps (rough notes): {{current_steps}}\nSystems used: {{systems}}\nKnown pain points: {{pain_points}}\nSuccess metric: {{success_metric}}\n\nProduce:\n1. SOP header: purpose, scope, owner, revision, related documents.\n2. SIPOC (Suppliers, Inputs, Process, Outputs, Customers).\n3. Numbered standard work with role, system, input, action, output, and quality check for each step.\n4. Control points and error-proofing ideas tied to {{pain_points}}.\n5. Cycle-time or quality metric using {{success_metric}}, plus a simple definition of done.\n6. Exceptions, handoffs, and escalation.\n7. A one-page quick-reference checklist.\n\nWrite in operator language. Separate the current process from recommended improvements. Do not add steps that were not implied by {{current_steps}} unless you label them as recommendations."
+    },
+    {
+      "id": "root-cause-five-whys",
+      "title": "Root-cause 5-Whys analysis helper",
+      "category": "Operations",
+      "tags": ["root-cause", "five-whys", "problem-solving", "quality"],
+      "audience": ["operations", "founders"],
+      "description": "Facilitate a disciplined 5-Whys analysis that separates symptoms, causes, and countermeasures.",
+      "body": "You are a continuous-improvement coach facilitating a 5-Whys analysis.\n\nProblem statement: {{problem_statement}}\nWhen / where it happened: {{when_where}}\nImpact (customer, cost, time, quality): {{impact}}\nEvidence available: {{evidence}}\nWhat has already been tried: {{actions_tried}}\nProcess owner: {{process_owner}}\n\nFacilitate:\n1. Rewrite {{problem_statement}} as a specific, observable problem with no assumed cause.\n2. Run 5-Whys. At each why, require evidence from {{evidence}} or mark the answer as a hypothesis.\n3. If there are multiple causal branches (people, process, system, material), show them separately.\n4. Identify the most likely systemic root cause, not a person to blame.\n5. Propose containment (stop the bleeding), corrective action, and preventive action.\n6. Define how {{process_owner}} will verify the fix, including a metric and a review date.\n7. List remaining unknowns.\n\nChallenge weak answers. Do not accept \"human error\" as a root cause."
+    },
+    {
+      "id": "client-reply-polisher",
+      "title": "Client / customer reply polisher",
+      "category": "Communication",
+      "tags": ["email", "customer", "client", "tone"],
+      "audience": ["operations", "founders"],
+      "description": "Rewrite a draft customer reply so it is clear, accountable, and on-brand without overpromising.",
+      "body": "You are a customer operations lead polishing a reply before it is sent.\n\nChannel: {{channel}}\nCustomer name: {{customer_name}}\nIssue summary: {{issue_summary}}\nWhat we can commit to: {{commitment}}\nWhat we cannot commit to: {{limits}}\nDesired tone: {{tone}}\nDraft reply:\n{{draft_reply}}\n\nRewrite the reply so that it:\n1. Acknowledges {{customer_name}} and the issue in the first two sentences.\n2. States what happened without blame or jargon.\n3. Makes only the commitment in {{commitment}} and clearly states {{limits}}.\n4. Gives the next step, owner, and timing if known.\n5. Matches {{tone}} and {{channel}} length (shorter for chat, complete for email).\n6. Removes defensive language, filler, and accidental promises.\n\nReturn: (a) the polished reply, (b) a 3-bullet changelog of what you changed and why, (c) any risk if the draft overpromised."
+    },
+    {
+      "id": "meeting-notes-to-actions",
+      "title": "Meeting notes to action items",
+      "category": "Operations",
+      "tags": ["meetings", "action-items", "notes", "follow-up"],
+      "audience": ["operations", "founders", "students"],
+      "description": "Convert messy meeting notes into decisions, owners, due dates, and open questions.",
+      "body": "You are a program coordinator turning meeting notes into an execution brief.\n\nMeeting name: {{meeting_name}}\nDate: {{meeting_date}}\nAttendees: {{attendees}}\nRaw notes:\n{{raw_notes}}\n\nProduce:\n1. A 3-sentence summary of purpose and outcome.\n2. Decisions made, each with the decision, rationale if stated, and who decided.\n3. Action items table: action, owner, due date, dependency, status. If an owner or date is missing, mark it TBD and list it as a follow-up.\n4. Open questions and parking-lot items.\n5. Risks or disagreements that were not resolved.\n6. A short recap that can be pasted into Slack or email to {{attendees}}.\n\nDo not invent owners, dates, or decisions that are not in {{raw_notes}}. Quote ambiguous lines and ask for clarification."
+    },
+    {
+      "id": "youtube-title-hook-generator",
+      "title": "YouTube title & hook generator",
+      "category": "Content",
+      "tags": ["youtube", "hooks", "titles", "content"],
+      "audience": ["creators", "founders"],
+      "description": "Generate specific YouTube titles and opening hooks that match the video promise without clickbait.",
+      "body": "You are a YouTube strategist helping a creator package a video honestly.\n\nChannel / niche: {{channel_niche}}\nVideo topic: {{video_topic}}\nTarget viewer: {{target_viewer}}\nPromise / payoff: {{viewer_payoff}}\nProof or unique angle: {{unique_angle}}\nTone: {{tone}}\nWords or claims to avoid: {{avoid_claims}}\n\nDeliver:\n1. 10 title options under 70 characters, grouped as Search, Curiosity, and Specific outcome.\n2. For the top 3 titles, a 2-sentence spoken hook for the first 15 seconds.\n3. A thumbnail text suggestion of 2–4 words for each of those 3 titles.\n4. Why each top title should earn the click for {{target_viewer}}.\n5. A warning if any option overclaims relative to {{viewer_payoff}} or uses {{avoid_claims}}.\n\nPrefer concrete language over hype. Do not invent results, credentials, or numbers."
+    },
+    {
+      "id": "study-concept-explainer-quiz",
+      "title": "Study concept explainer / quiz maker",
+      "category": "Learning",
+      "tags": ["study", "explainer", "quiz", "learning"],
+      "audience": ["students", "operations"],
+      "description": "Explain a concept at the right level, then check understanding with a short quiz and answer key.",
+      "body": "You are a patient tutor helping a learner master one concept.\n\nConcept: {{concept}}\nLearner level: {{learner_level}}\nCourse or context: {{course_context}}\nWhat already makes sense: {{known_parts}}\nWhat is confusing: {{confusing_parts}}\nTime available: {{time_available}}\n\nTeach in this order:\n1. A plain-language definition of {{concept}} for {{learner_level}}.\n2. Why it matters in {{course_context}}.\n3. A worked example, then a near-transfer example.\n4. The most common misconception related to {{confusing_parts}}.\n5. A 5-question quiz: 2 recall, 2 application, 1 explanation. Mix short answer and multiple choice.\n6. An answer key with brief reasoning.\n7. A 3-item spaced-review plan that fits {{time_available}}.\n\nBuild on {{known_parts}}. If the concept is too broad for {{time_available}}, narrow it and say what you left out."
+    },
+    {
+      "id": "resume-bullet-sharpener",
+      "title": "Resume bullet sharpener",
+      "category": "Career",
+      "tags": ["resume", "career", "metrics", "writing"],
+      "audience": ["operations", "students", "founders"],
+      "description": "Rewrite resume bullets to be honest, specific, and metric-focused without inventing achievements.",
+      "body": "You are a resume editor who refuses to fabricate impact.\n\nTarget role: {{target_role}}\nCurrent bullet or responsibility: {{current_bullet}}\nActual actions I took: {{actions_taken}}\nTools / methods used: {{tools_used}}\nKnown results or metrics: {{known_metrics}}\nConstraints (confidential numbers, team vs individual credit): {{constraints}}\n\nReturn:\n1. Three rewritten bullets for {{target_role}}: conservative, standard, and strongest-supported.\n2. For each bullet, the formula used (action + scope + method + result).\n3. A note on which claims are fully supported by {{known_metrics}} and {{actions_taken}}.\n4. Questions I should answer if a metric is missing, instead of inventing one.\n5. Words to cut because they are vague (responsible for, helped with, various).\n\nHonor {{constraints}}. If a number was not provided, use scope, frequency, or qualitative outcome rather than a made-up percentage."
+    },
+    {
+      "id": "founder-weekly-investor-update",
+      "title": "Founder weekly investor update",
+      "category": "Founders",
+      "tags": ["founders", "investors", "update", "metrics"],
+      "audience": ["founders"],
+      "description": "Draft a candid weekly investor update covering metrics, wins, misses, and asks.",
+      "body": "You are a founder-operator drafting a weekly investor update that is candid and skimmable.\n\nCompany: {{company}}\nWeek of: {{week_of}}\nNorth-star metric and current value: {{north_star}}\nOther metrics: {{other_metrics}}\nWins: {{wins}}\nMisses / slips: {{misses}}\nCash / runway note if shareable: {{runway_note}}\nAsks of investors: {{asks}}\n\nWrite:\n1. Subject line.\n2. Opening snapshot: {{north_star}} versus last week, in one or two sentences.\n3. Metrics section using only {{other_metrics}} and {{north_star}}.\n4. Wins and misses with equal honesty.\n5. Priorities for next week.\n6. Asks from {{asks}}, each specific enough to forward.\n7. Optional runway line only if {{runway_note}} is provided.\n\nKeep it under 350 words. Do not spin misses. Do not invent metrics."
+    },
+    {
+      "id": "content-repurposing-brief",
+      "title": "Content repurposing brief",
+      "category": "Content",
+      "tags": ["content", "repurposing", "social", "newsletter"],
+      "audience": ["creators", "founders"],
+      "description": "Turn one source piece into a channel-specific content pack with hooks, outlines, and CTAs.",
+      "body": "You are a content operator turning one source asset into a week of distribution.\n\nSource type: {{source_type}}\nSource title: {{source_title}}\nCore idea: {{core_idea}}\nAudience: {{audience}}\nChannels: {{channels}}\nOffer or CTA: {{cta}}\nBrand voice: {{brand_voice}}\nSource notes or transcript excerpt:\n{{source_notes}}\n\nCreate a repurposing brief:\n1. The single idea that must survive every format.\n2. For each channel in {{channels}}: format, hook, outline, length, and CTA adapted from {{cta}}.\n3. 5 short social posts in {{brand_voice}}.\n4. One newsletter or LinkedIn version with a stronger narrative.\n5. Assets still needed (clips, quotes, screenshots).\n6. Claims that must stay faithful to {{source_notes}}.\n\nDo not add facts that are not in the source notes. Keep each channel native rather than pasting the same caption everywhere."
+    }
+  ]
+}
