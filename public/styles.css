@@ -224,6 +224,12 @@ body {
   gap: 8px;
 }
 
+.chip-wrap {
+  max-height: 240px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
 .chip-stack { flex-direction: column; }
 
 .chip {
@@ -427,4 +433,12 @@ body {
   .app { padding: 14px; }
   .brand h1 { font-size: 22px; }
   .chip-stack { flex-direction: row; }
+  .top-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .chip-wrap { max-height: 120px; }
+  .filters { padding: 14px; }
+  .filter-hint { display: none; }
+  .library { min-height: 0; }
 }

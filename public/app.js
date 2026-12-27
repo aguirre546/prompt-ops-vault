@@ -109,7 +109,13 @@ function applyTheme(theme) {
 function renderFilters() {
   const prompts = allPrompts();
   const categories = collectCategories(prompts);
-  const tags = collectTags(prompts);
+  const scoped = filterPrompts(prompts, { query: state.query, category: state.category });
+  const tags = collectTags(scoped);
+  for (const selected of state.tags) {
+    if (!tags.some((tag) => tag.name === selected)) {
+      tags.push({ name: selected, count: 0 });
+    }
+  }
 
   els.categoryList.innerHTML = [
     `<button type="button" class="chip" data-category="" aria-pressed="${state.category === ""}">All (${prompts.length})</button>`,
